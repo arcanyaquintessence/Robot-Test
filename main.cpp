@@ -1,23 +1,37 @@
 #include <iostream>
 
-static void a() {
-    for (int i = 1; i <= 5; i++) {
-        std::cout << "\ti = " << i << std::endl;
-    }
-}
+bool ticking = true;
+int x = 0;
+int z = 0;
 
-static void b() {
-    int x, y, z;
-    x = y = z = 50;
-    std :: cout << x+y+z << " birds in the flock";
+static void get_input() {
+    std::string input;
+    std::cin >> input;
+    switch (input[0]) {
+        case 'l':
+            x+=5;
+            break;
+        case 'r':
+            x-=5;
+            break;
+        case 'u':
+            z+=5;
+            break;
+        case 'd':
+            z-=5;
+            break;
+        case 'q':
+            ticking = false;
+            break;
+    }
+    std::cout << "(" << x << ", " << z << ")" << std::endl;
 }
 
 int main() {
-    constexpr auto lang = "C++";
-    std::cout << "testing testing " << lang << "!\n";
-
-    a();
-    b();
+    std::cout << "testing testing\n";
+    while (ticking) {
+        get_input();
+    }
     return 0;
 }
 
